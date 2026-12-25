@@ -1,0 +1,15 @@
+const P = {
+  external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5',
+  mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
+  in: 'M5 9v10M5 5v.01M11 19V9m0 4c0-5 8-5 8 0v6',
+  cap: 'M2 9l10-5 10 5-10 5-10-5zM6 11.5V16c3 2.7 9 2.7 12 0v-4.5M22 9v5',
+  trophy: 'M8 4h8v6a4 4 0 01-8 0V4zM8 6H4c0 3 1.5 4.5 4 4.5M16 6h4c0 3-1.5 4.5-4 4.5M12 14v4M8 20h8',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19',
+};
+export function Icon({ name, size = 18 }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[name]} /></svg>;
+}
+export function IconLink({ href, label, icon = 'external' }) {
+  const web = href.startsWith('http');
+  return <a className="ic" href={href} {...(web && { target: '_blank', rel: 'noopener noreferrer' })} aria-label={label} data-tip={label}><Icon name={icon} /></a>;
+}

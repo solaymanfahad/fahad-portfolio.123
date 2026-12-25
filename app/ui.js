@@ -1,15 +1,16 @@
 'use client';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { Icon } from './icons';
 export function Theme() {
   return <button aria-label="Toggle dark mode" onClick={() => {
     const d = document.documentElement.classList.toggle('dark');
     try { localStorage.theme = d ? 'dark' : 'light'; } catch {}
-  }}>◐</button>;
+  }} className="ic"><Icon name="sun" /></button>;
 }
 export function Copy({ text }) {
   const [done, set] = useState(false);
-  return <button className="btn" onClick={() => navigator.clipboard.writeText(text).then(() => set(true))}>{done ? 'Copied' : `Copy ${text}`}</button>;
+  return <button className="btn" onClick={() => navigator.clipboard.writeText(text).then(() => set(true))}>{done ? 'Copied' : 'Copy email address'}</button>;
 }
 export function Gallery({ photos, title }) {
   const d = useRef(null);
@@ -25,6 +26,6 @@ export function Slider({ list }) {
   return <>
     <div className="arrows"><button aria-label="Previous" onClick={() => go(-1)}>←</button><button aria-label="Next" onClick={() => go(1)}>→</button></div>
     <div className="slider" ref={r}>{list.map(a => <Link className="box" key={a.slug} href={`/activities/${a.slug}`}>
-      <img src={a.photos[0]} alt="" loading="lazy" /><h3>{a.title}</h3></Link>)}</div>
+      <img src={a.photos[0]} alt="" loading="lazy" /><div className="pad"><time>{a.date}</time><h3>{a.title}</h3></div></Link>)}</div>
   </>;
 }
