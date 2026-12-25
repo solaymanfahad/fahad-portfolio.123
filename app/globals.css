@@ -89,7 +89,7 @@ footer{text-align:center;padding:2rem 1rem;border-top:1px solid var(--line);back
 .grid>.box:nth-child(3n),.slider .box:nth-child(3n),.award:nth-child(even){border-top-color:var(--maroon)}
 a.box:hover,.card:hover,.award:hover{color:inherit;translate:0 -3px;border-color:var(--acc2);box-shadow:0 16px 36px #2e0a6647}
 .grid>a.box:not(.pad)>h3{padding:1rem}
-a.media{display:flex;flex-direction:column;align-items:flex-start}a.media .ic{margin-top:auto}
+a.media{display:flex;flex-direction:column;align-items:flex-start}a.media .ic{margin-top:auto}a.media img{border-radius:10px;margin-bottom:.8rem}
 
 /* COP31 feature */
 .feature{display:grid;grid-template-columns:5fr 7fr;align-items:stretch}
