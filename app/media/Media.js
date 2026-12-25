@@ -1,7 +1,10 @@
 import { FACEBOOK, YOUTUBE, NEWSPAPERS } from '@/data/media';
-import { IconLink } from '../icons';
+import { Icon } from '../icons';
+import { PLAYLISTS } from '@/data/site';
+import YouTube from '../YouTube';
 export default function Media() {
-  const groups = [['Newspapers', 'news', NEWSPAPERS], ['Facebook', 'fb', FACEBOOK], ['YouTube', 'yt', YOUTUBE]];
+  const groups = [['Newspapers', 'news', NEWSPAPERS], ['Facebook', 'fb', FACEBOOK]];
   return <section id="media-highlights"><h2>Media highlights</h2>{groups.map(([name, icon, list]) => <div key={name}><h3 className="group">{name}</h3>
-    <div className="grid">{list.length ? list.map(m => <article className="box pad" key={m.url}><h3>{m.title}</h3><p>{m.caption}</p><IconLink href={m.url} label={`Open: ${m.title}`} icon={icon} /></article>) : <article className="box pad">Coming soon</article>}</div></div>)}</section>;
+    <div className="grid">{list.length ? list.map(m => <a className="box pad media" key={m.url} href={m.url} target="_blank" rel="noopener noreferrer"><h3>{m.title}</h3><p>{m.caption}</p><span className="ic"><Icon name={icon} /></span></a>) : <article className="box pad">Coming soon</article>}</div></div>)}
+    <h3 className="group">YouTube</h3><YouTube linked items={[...YOUTUBE, ...PLAYLISTS.map((url, n) => ({ url, title: `Playlist ${n + 1}` }))]} /></section>;
 }

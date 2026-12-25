@@ -1,4 +1,4 @@
-// Edit title and caption by hand. Add YouTube links to YOUTUBE.
+// Edit title and caption by hand. Add single YouTube videos to YOUTUBE.
 const fb = (title, url) => ({ title, caption: '', url });
 export const FACEBOOK = [
   fb('QED Admission Care', 'https://www.facebook.com/qedadmissioncare/posts/pfbid0E8S56Ng514iLEid79bPvWfuv79hCetnwzuBTRx1RaJm6fKUgiLT8DGUHuPgsQqwyl'),
@@ -11,5 +11,5 @@ export const FACEBOOK = [
   fb('EWU Family', 'https://www.facebook.com/ewufamily17/posts/pfbid0YB6tTWQzf5WHdBPhjkrBtJcUX9K1DPL2USayaQ3SHVECpdVKPDzmjtVRcZLciGUil'),
   fb('Facebook photo', 'https://www.facebook.com/photo.php?fbid=122148994323384148&set=gm.2392925131243179&type=3'),
 ];
-export const YOUTUBE = []; // e.g. { title: '', caption: '', url: '' }
+export const YOUTUBE = []; // Extra videos: { title: '', url: 'https://youtu.be/VIDEO_ID' }. Playlists are in data/site.js.
 export const NEWSPAPERS = [{ title: 'পরিবেশ সচেতনতার বার্তা নিয়ে ‘ইকো-যাত্রা’ আয়োজন করল আর্থস অ্যান্টস', caption: 'The Daily Campus, 21/12/2026: Earth’s Ants holds its first EcoJatra.', url: 'https://thedailycampus.com/country-others/288156' }];

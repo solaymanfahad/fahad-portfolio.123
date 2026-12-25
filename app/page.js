@@ -6,19 +6,10 @@ import { Icon, IconLink } from './icons';
 import { recent } from './recent';
 import Media from './media/Media';
 import Booking from './Booking';
+import Hero from './Hero';
+import { LINKEDIN, EDU, AWARDS } from '@/data/profile';
 
 const of = s => recent(data.items.filter(i => i.section === s));
-const LINKEDIN = 'https://www.linkedin.com/in/mdsolaymanfahad/';
-const EDU = [
-  ['B.Sc. in Computer Science & Engineering', 'East West University', 'Class of 2030', 'https://www.ewubd.edu/'],
-  ['Higher Secondary Certificate', 'Government Science College', '2025 · GPA 5.00', 'https://www.gsctd.edu.bd/'],
-  ['Secondary School Certificate', 'Ideal School and College', '2023 · GPA 5.00', ''],
-];
-const AWARDS = [
-  ['cap', '100% Merit Scholar', 'East West University', 'Summer 2026'],
-  ['trophy', '2nd Runner-Up (Project Display)', '2nd DRMC National Math Summit', 'Project: “TrueMedi: A Fake Medicine Detection System” (team project)'],
-];
-
 function Cards({ id }) {
   return <section id={id}><h2>{id}</h2><div className="grid">{of(id).map(i => <article className="box pad card" key={i.slug}>
     <time>{i.date}</time>
@@ -30,16 +21,7 @@ function Cards({ id }) {
 export default function Home() {
   const top = data.items.find(i => i.featured);
   return <main>
-    <div className="hero">
-      <div className="box intro">
-        <p className="badges"><span>CSE @ EWU</span><span>100% Merit Scholar</span></p>
-        <h1>MD Solayman Fahad</h1>
-        <p className="lead">Computer Science and Engineering student at East West University. Associate Director at Earth’s Ants and Chief Operating Officer at Scholars Cafe.</p>
-        <div className="icons"><a className="btn" href="#experience">View experience</a><IconLink href={`mailto:${EMAIL}`} label="Email" icon="mail" /><IconLink href={LINKEDIN} label="LinkedIn" icon="in" /></div>
-      </div>
-      <div className="box portrait"><img src="/images/profile.jpg" alt="MD Solayman Fahad" /></div>
-      <pre className="box term"><span>$</span>{` whoami\nbuilder · organiser · writer\n`}<span>$</span>{` cat stack.txt\nC, C++`}</pre>
-    </div>
+    <Hero />
 
     <section id="cop31">
       <Link className="box feature" href={`/activities/${top.slug}`}>

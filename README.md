@@ -1,11 +1,27 @@
-# Deploy on Vercel
-Push the CONTENTS of this folder to a new GitHub repo, import it in Vercel.
-Framework preset: Next.js. Leave Output Directory empty. Deploy.
-Text: data/content.json. Media highlights: data/site.js. Photos: public/images/.
-Local test: npm install && npm run build && npm start
+# MD Solayman Fahad: portfolio
 
-## Photo numbers
-EWUSC: Carnival #11; Football Fiesta none
-Earth's Ants: #49 #50 #7 #8 #9 #53 #44 #45
-COP31: #6 (= cop31-1 in your set), #53
-Frontline: #7 #8 #9
+Next.js site, deployed on Vercel from the `main` branch.
+
+## Where to edit
+| What | File |
+| --- | --- |
+| Experience, leadership, activities, writings | `data/content.json` |
+| Education, awards, LinkedIn | `data/profile.js` |
+| Email, YouTube playlists | `data/site.js` |
+| Newspaper, Facebook and single video links | `data/media.js` |
+| Front page text | `app/Hero.js` |
+| Colours and layout | `app/globals.css` |
+
+## Replacing the CV
+Replace `public/cv.pdf`, then remake the page images in `public/cv/`:
+
+    pdftoppm -r 130 -png public/cv.pdf public/cv/page
+
+If the number of pages changes, update the list in `app/CV.js`.
+
+## Local run
+    npm install
+    npm run dev
+
+## Booking
+Set `NEXT_PUBLIC_CAL_LINK` in Vercel to show the booking section.
