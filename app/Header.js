@@ -9,7 +9,7 @@ export default function Header({ children }) {
   return <header>
     <Link href="/" className="logo" onClick={() => setOpen(false)}>&lt;fahad /&gt;</Link>
     <nav id="menu" className={open ? 'open' : ''}>{LINKS.map(([id, name]) => <Link key={id} href={`/#${id}`} onClick={() => setOpen(false)}>{name}</Link>)}</nav>
-    <button className="cv-open" onClick={() => { setOpen(false); cv.current.showModal(); }}>View CV</button>
+    <Link href="/admin" className="cv-open" prefetch={false} onClick={() => setOpen(false)}>Admin</Link>
     <Theme />
     <button className="menu" aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>
     <dialog ref={cv} className="cv" aria-label="Curriculum vitae" onClick={e => e.target === cv.current && cv.current.close()}>
