@@ -1,1 +1,18 @@
-{"name":"fahad-portfolio","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"next":"^15.5.9","react":"^19.2.1","react-dom":"^19.2.1"}}
+{
+  "name": "fahad-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "^15.5.9",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

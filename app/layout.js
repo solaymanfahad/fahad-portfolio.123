@@ -6,15 +6,19 @@ const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--display' })
 import Header from './Header';
 import CV from './CV';
 import Motion from './motion';
-import { EMAIL } from '@/data/site';
-export const metadata = { title: 'MD Solayman Fahad', description: 'CSE student at East West University with a 100% Merit Scholarship.' };
+import { getContent } from '@/lib/content';
+export async function generateMetadata() {
+  const { settings } = await getContent();
+  return { title: settings.name, description: settings.description };
+}
 export const viewport = { width: 'device-width', initialScale: 1 };
-export default function Layout({ children }) {
+export default async function Layout({ children }) {
+  const { settings } = await getContent();
   return <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.theme==='dark')document.documentElement.classList.add('dark')}catch(e){}" }} /></head>
     <body><Motion />
       <Header><CV /></Header>
       {children}
-      <footer>© 2026 MD Solayman Fahad · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></footer>
+      <footer>© 2026 {settings.name} · <a href={`mailto:${settings.email}`}>{settings.email}</a></footer>
     </body></html>;
 }

@@ -2,7 +2,20 @@
 
 Next.js site, deployed on Vercel from the `main` branch.
 
-## Where to edit
+## Editing without commits: /admin
+Sign in at `/admin`, edit, press **Save & Publish**. The live pages update on the next visit.
+
+First-time setup:
+1. Create a Supabase project (keep **Data API** on).
+2. SQL Editor: run `supabase/schema.sql`.
+3. Authentication: add your user, then turn off "Allow new users to sign up".
+4. Add the variables in `.env.example` to Vercel and redeploy.
+5. Open `/admin` and press **Seed content** once.
+
+Once seeded, the database wins: changes to the files below no longer show on the site.
+The CV is still changed in the repo (see below).
+
+## Files behind the content (used to seed, and if Supabase is not set up)
 | What | File |
 | --- | --- |
 | Experience, leadership, activities, writings | `data/content.json` |

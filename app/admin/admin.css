@@ -1,0 +1,22 @@
+.admin{max-width:820px;padding-top:2rem}
+.admin h1{margin-bottom:1rem}
+.admin-head,.savebar,.tabs,.tools,.image{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.admin-head{justify-content:space-between}
+.tabs{margin:1rem 0}
+.tabs button,.tools button{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:.35rem .8rem;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.admin button:disabled{opacity:.5;cursor:default}
+.admin label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:500;margin-bottom:.75rem}
+.admin label.check{flex-direction:row;align-items:center}
+.admin input:not([type=checkbox],[type=file]),.admin textarea,.admin select{font:inherit;font-weight:400;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;width:100%}
+.admin fieldset{border:0;padding:0;margin:0 0 1.25rem;min-width:0}
+.admin legend{font-weight:600;margin-bottom:.5rem}
+.admin details,.row-item{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:.75rem 1rem;margin-bottom:.6rem}
+.admin summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.admin details[open]>summary{margin-bottom:.75rem}
+.image img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.upload input{max-width:100%}
+.savebar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:.75rem 0;z-index:4}
+.preview{aspect-ratio:auto;height:70vh;border:1px solid var(--line);border-radius:12px;margin-top:1rem}
+.login{max-width:380px}.seed{margin-top:1rem}
+.error{color:var(--maroon);font-weight:500}.dark .error{color:#ffb4c0}
