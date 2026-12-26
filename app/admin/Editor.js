@@ -4,11 +4,13 @@ import { useRouter } from 'next/navigation';
 import { ICONS, SECTIONS, TEMPLATES } from '@/lib/validate';
 import { save, seed, upload } from './actions';
 
-const TABS = [['items', 'Experience and activities'], ['writings', 'Writings'], ['settings', 'Site text'], ['media', 'Media'], ['memories', 'University memories'], ['teacher', 'First teacher']];
+const TABS = [['items', 'Experience and activities'], ['writings', 'Writings'], ['settings', 'Site text'], ['media', 'Media'], ['memories', 'University memories']];
 const IMAGE = ['image', 'photo', 'photos', 'avatar'];
 const LONG = ['body', 'lead', 'description', 'quote', 'beforeText', 'caption'];
 const label = name => name.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
 const blank = v => structuredClone(v ?? '');
+// The University memories tab also holds the first teacher story, which is stored separately.
+const keysOf = tab => tab === 'memories' ? ['teacher', 'memories'] : [tab];
 
 function Upload({ onDone }) {
   const [status, set] = useState('');
@@ -75,7 +77,8 @@ export default function Editor({ initial, stored }) {
   const [preview, setPreview] = useState(0);
   const [pending, start] = useTransition();
   const changed = key => JSON.stringify(content[key]) !== JSON.stringify(saved[key]);
-  const dirty = TABS.some(([key]) => changed(key));
+  const tabChanged = key => keysOf(key).some(changed);
+  const dirty = TABS.some(([key]) => tabChanged(key));
 
   useEffect(() => {
     if (!dirty) return;
@@ -89,17 +92,28 @@ export default function Editor({ initial, stored }) {
     setStatus(result);
     if (result.ok) { after?.(); setPreview(p => p && p + 1); router.refresh(); }
   });
-  const publish = () => { const value = content[tab]; run(() => save(tab, value), () => setSaved(s => ({ ...s, [tab]: value }))); };
+  const publish = () => run(async () => {
+    let result = {};
+    for (const key of keysOf(tab).filter(changed)) {
+      const value = content[key];
+      result = await save(key, value);
+      if (result.error) break;
+      setSaved(s => ({ ...s, [key]: value }));
+    }
+    return result;
+  });
+  const edit = key => next => setContent(c => ({ ...c, [key]: next }));
 
   return <>
     {TABS.some(([key]) => key !== 'memories' && !stored.includes(key)) && <div className="box pad seed"><p>The database does not have all your content yet. Copy the current site content into it once.</p>
       <button className="btn" disabled={pending} onClick={() => run(seed)}>Seed content</button></div>}
-    <div className="tabs">{TABS.map(([key, name]) => <button key={key} aria-pressed={tab === key} onClick={() => { setTab(key); setStatus({}); }}>{name}{changed(key) ? ' •' : ''}</button>)}</div>
-    <Field key={tab} name={tab} value={content[tab]} onChange={next => setContent(c => ({ ...c, [tab]: next }))} />
+    <div className="tabs">{TABS.map(([key, name]) => <button key={key} aria-pressed={tab === key} onClick={() => { setTab(key); setStatus({}); }}>{name}{tabChanged(key) ? ' •' : ''}</button>)}</div>
+    {tab === 'memories' && <details><summary>{content.teacher.heading}</summary><Field name="teacher" value={content.teacher} onChange={edit('teacher')} /></details>}
+    <Field key={tab} name={tab} value={content[tab]} onChange={edit(tab)} />
     <div className="savebar">
-      <button className="btn" disabled={pending || !changed(tab)} onClick={publish}>{pending ? 'Working…' : 'Save & Publish'}</button>
+      <button className="btn" disabled={pending || !tabChanged(tab)} onClick={publish}>{pending ? 'Working…' : 'Save & Publish'}</button>
       <button className="ghost" onClick={() => setPreview(p => p ? 0 : 1)}>{preview ? 'Hide preview' : 'Show preview'}</button>
-      <span role="status" className={status.error ? 'error' : ''}>{status.error ?? status.ok ?? (changed(tab) ? 'Not saved yet' : '')}</span>
+      <span role="status" className={status.error ? 'error' : ''}>{status.error ?? status.ok ?? (tabChanged(tab) ? 'Not saved yet' : '')}</span>
     </div>
     {preview > 0 && <iframe key={preview} className="preview" src="/" title="Preview of the published site" />}
   </>;
