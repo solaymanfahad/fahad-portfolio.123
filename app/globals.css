@@ -155,8 +155,8 @@ dialog.cv::backdrop{background:#070a1fb3}
 
 /* Soft light that travels around the screen, over the grid */
 body::after{content:'';position:fixed;left:50%;top:50%;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;z-index:-1;pointer-events:none;border-radius:50%;
-  background:radial-gradient(closest-side,#3b3fe04d,#6a1fc22b 45%,#80002012 70%,transparent);translate:-45vw 40vh;animation:orbit 18s linear infinite;will-change:translate}
-.dark body::after{background:radial-gradient(closest-side,#2436d880,#4a0e8f4d 45%,#8000201f 70%,transparent)}
+  background:radial-gradient(closest-side,#3b3fe02b,#6a1fc218 45%,#8000200a 70%,transparent);translate:-45vw 40vh;animation:orbit 18s linear infinite;will-change:translate}
+.dark body::after{background:radial-gradient(closest-side,#2436d84a,#4a0e8f2b 45%,#80002012 70%,transparent)}
 @keyframes orbit{0%,100%{translate:-45vw 40vh}12.5%{translate:-52vw 0}25%{translate:-40vw -42vh}37.5%{translate:0 -52vh}50%{translate:42vw -42vh}62.5%{translate:52vw 0}75%{translate:42vw 42vh}87.5%{translate:0 52vh}}
 
 /* Ribbon: colourful name and Admin, menu centred between them */
