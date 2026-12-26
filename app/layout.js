@@ -7,6 +7,7 @@ import Header from './Header';
 import CV from './CV';
 import Motion from './motion';
 import BookingFloat from './BookingFloat';
+import ContactFloat from './ContactFloat';
 import { getBookingMode } from '@/lib/booking-mode';
 import { getContent } from '@/lib/content';
 export async function generateMetadata() {
@@ -22,6 +23,7 @@ export default async function Layout({ children }) {
       <Header><CV /></Header>
       {children}
       <BookingFloat show={Boolean(await getBookingMode())} />
+      <ContactFloat email={settings.email} linkedin={settings.linkedin} />
       <footer>© 2026 {settings.name} · <a href={`mailto:${settings.email}`}>{settings.email}</a></footer>
     </body></html>;
 }
