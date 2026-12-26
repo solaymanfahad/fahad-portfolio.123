@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { ICONS, SECTIONS, TEMPLATES } from '@/lib/validate';
 import { save, seed, upload } from './actions';
 
-const TABS = [['items', 'Experience and activities'], ['writings', 'Writings'], ['settings', 'Site text'], ['media', 'Media'], ['teacher', 'First teacher']];
+const TABS = [['items', 'Experience and activities'], ['writings', 'Writings'], ['settings', 'Site text'], ['media', 'Media'], ['memories', 'University memories'], ['teacher', 'First teacher']];
 const IMAGE = ['image', 'photo', 'photos', 'avatar'];
 const LONG = ['body', 'lead', 'description', 'quote', 'beforeText', 'caption'];
 const label = name => name.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
@@ -57,7 +57,12 @@ function List({ name, value, onChange }) {
         ? <details key={n}><summary>{v.title || v.label || v.value || `New entry ${n + 1}`}</summary>{field}{tools}</details>
         : <div className="row-item" key={n}>{field}{tools}</div>;
     })}
-    <button type="button" className="ghost" onClick={() => onChange([...value, blank(TEMPLATES[name])])}>Add to {label(name).toLowerCase()}</button>
+    <button type="button" className="ghost" onClick={() => {
+      const entry = blank(TEMPLATES[name]);
+      // A ready-made page address, so a title is all a new memory needs.
+      if (name === 'memories') entry.slug = `memory-${Date.now().toString(36)}`;
+      onChange([...value, entry]);
+    }}>Add to {label(name).toLowerCase()}</button>
   </fieldset>;
 }
 
@@ -80,14 +85,14 @@ export default function Editor({ initial, stored }) {
   }, [dirty]);
 
   const run = (action, after) => start(async () => {
-    const result = await action().catch(() => ({ error: 'Could not reach the server. Try again.' }));
+    const result = await action().catch(() => ({ error: 'Could not reach the server. Reload this page and try again.' }));
     setStatus(result);
     if (result.ok) { after?.(); setPreview(p => p && p + 1); router.refresh(); }
   });
   const publish = () => { const value = content[tab]; run(() => save(tab, value), () => setSaved(s => ({ ...s, [tab]: value }))); };
 
   return <>
-    {stored.length < TABS.length && <div className="box pad seed"><p>The database does not have all your content yet. Copy the current site content into it once.</p>
+    {TABS.some(([key]) => key !== 'memories' && !stored.includes(key)) && <div className="box pad seed"><p>The database does not have all your content yet. Copy the current site content into it once.</p>
       <button className="btn" disabled={pending} onClick={() => run(seed)}>Seed content</button></div>}
     <div className="tabs">{TABS.map(([key, name]) => <button key={key} aria-pressed={tab === key} onClick={() => { setTab(key); setStatus({}); }}>{name}{changed(key) ? ' •' : ''}</button>)}</div>
     <Field key={tab} name={tab} value={content[tab]} onChange={next => setContent(c => ({ ...c, [tab]: next }))} />

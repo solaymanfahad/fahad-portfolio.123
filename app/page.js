@@ -16,7 +16,7 @@ function Cards({ id, list }) {
 }
 
 export default async function Home() {
-  const { items, writings, teacher, settings } = await getContent();
+  const { items, writings, teacher, memories, settings } = await getContent();
   const of = s => recent(items.filter(i => i.section === s));
   const top = items.find(i => i.featured);
   return <main>
@@ -37,7 +37,8 @@ export default async function Home() {
     <section id="writings"><h2>writings</h2><div className="box list">{recent(writings, 'year').map(w =>
       <Link className="row" key={w.slug} href={`/writings/${w.slug}`}><span>{w.title}</span><time>{w.year}</time></Link>)}</div></section>
 
-    <section id="university"><h2>University memories</h2><div className="grid"><Link className="box pad" href="/university/first-teacher"><h3>{teacher.heading}</h3><p>{teacher.card}</p></Link></div></section>
+    <section id="university"><h2>University memories</h2><div className="grid"><Link className="box pad" href="/university/first-teacher"><h3>{teacher.heading}</h3><p>{teacher.card}</p></Link>
+      {memories.map(m => <Link className="box pad" key={m.slug} href={`/university/${m.slug}`}><h3>{m.title}</h3><p>{m.caption}</p></Link>)}</div></section>
 
     <Media />
 
