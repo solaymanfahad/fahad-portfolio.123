@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getContent } from '@/lib/content';
+import { SITE_URL } from '@/lib/site-url';
 import { Copy, Slider } from './ui';
 import { Icon, IconLink } from './icons';
 import { recent } from './recent';
@@ -15,11 +16,20 @@ function Cards({ id, list }) {
   </article>)}</div></section>;
 }
 
+export const metadata = { alternates: { canonical: '/' } };
+
 export default async function Home() {
   const { items, writings, teacher, memories, settings } = await getContent();
   const of = s => recent(items.filter(i => i.section === s));
   const top = items.find(i => i.featured);
+  // Tells search engines that this page is about one person.
+  const person = {
+    '@context': 'https://schema.org', '@type': 'Person', name: settings.name, alternateName: 'Solayman Fahad',
+    url: SITE_URL, image: new URL(settings.avatar, SITE_URL).href, sameAs: [settings.linkedin].filter(Boolean),
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'East West University' },
+  };
   return <main>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
     <Hero settings={settings} />
 
     {top && <section id="cop31">

@@ -10,9 +10,15 @@ import BookingFloat from './BookingFloat';
 import ContactFloat from './ContactFloat';
 import { getBookingMode } from '@/lib/booking-mode';
 import { getContent } from '@/lib/content';
+import { SITE_URL } from '@/lib/site-url';
 export async function generateMetadata() {
   const { settings } = await getContent();
-  return { title: settings.name, description: settings.description };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: settings.name,
+    description: settings.description,
+    openGraph: { title: settings.name, description: settings.description, siteName: settings.name, type: 'website', images: [settings.avatar] },
+  };
 }
 export const viewport = { width: 'device-width', initialScale: 1 };
 export default async function Layout({ children }) {
