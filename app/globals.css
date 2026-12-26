@@ -164,3 +164,6 @@ header nav{margin:0 auto}
 header .logo,header .cv-open{color:#fff;font-weight:700;border:0;border-radius:999px;padding:.4rem .95rem;background:linear-gradient(110deg,#1f3bd1,#7a1fd0,#b0103a,#1f3bd1);background-size:300% 100%;animation:ribbon 6s linear infinite}
 header .logo:hover,header .cv-open:hover{color:#fff;background-color:transparent;filter:brightness(1.18)}
 @keyframes ribbon{to{background-position:150% 0}}
+
+/* Comfortable line length for reading */
+.detail p,.detail li,.detail blockquote{max-width:65ch}
