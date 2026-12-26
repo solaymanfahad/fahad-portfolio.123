@@ -41,6 +41,14 @@ export async function save(key, value) {
   return { ok: 'Saved and published.' };
 }
 
+export async function setBooking(id, status) {
+  if (!await getAdmin()) return { error: EXPIRED };
+  if (!['confirmed', 'cancelled'].includes(status)) return { error: 'Unknown status' };
+  const { error } = await db().from('bookings').update({ status }).eq('id', id);
+  if (error) return { error: error.code === '23505' ? 'That time is already booked by someone else.' : error.message };
+  return { ok: status === 'confirmed' ? 'Booking confirmed.' : 'Booking cancelled.' };
+}
+
 // Copies the repo content into empty rows only, so it never overwrites your edits.
 export async function seed() {
   if (!await getAdmin()) return { error: EXPIRED };

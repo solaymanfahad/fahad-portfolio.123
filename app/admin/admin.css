@@ -20,3 +20,4 @@
 .preview{aspect-ratio:auto;height:70vh;border:1px solid var(--line);border-radius:12px;margin-top:1rem}
 .login{max-width:380px}.seed{margin-top:1rem}
 .error{color:var(--maroon);font-weight:500}.dark .error{color:#ffb4c0}
+.bookings{margin-top:2.5rem}.bookings h2{margin-bottom:1rem}.bookings .tools{margin-top:.5rem}

@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { ICONS, SECTIONS, TEMPLATES } from '@/lib/validate';
 import { save, seed, upload } from './actions';
 
-const TABS = [['items', 'Experience and activities'], ['writings', 'Writings'], ['settings', 'Site text'], ['media', 'Media'], ['memories', 'University memories']];
+const TABS = [['items', 'Experience and activities'], ['writings', 'Writings'], ['settings', 'Site text'], ['media', 'Media'], ['memories', 'University memories'], ['booking', 'Free times']];
 const IMAGE = ['image', 'photo', 'photos', 'avatar'];
 const LONG = ['body', 'lead', 'description', 'quote', 'beforeText', 'caption'];
 const label = name => name.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
@@ -105,9 +105,10 @@ export default function Editor({ initial, stored }) {
   const edit = key => next => setContent(c => ({ ...c, [key]: next }));
 
   return <>
-    {TABS.some(([key]) => key !== 'memories' && !stored.includes(key)) && <div className="box pad seed"><p>The database does not have all your content yet. Copy the current site content into it once.</p>
+    {TABS.some(([key]) => !['memories', 'booking'].includes(key) && !stored.includes(key)) && <div className="box pad seed"><p>The database does not have all your content yet. Copy the current site content into it once.</p>
       <button className="btn" disabled={pending} onClick={() => run(seed)}>Seed content</button></div>}
     <div className="tabs">{TABS.map(([key, name]) => <button key={key} aria-pressed={tab === key} onClick={() => { setTab(key); setStatus({}); }}>{name}{tabChanged(key) ? ' •' : ''}</button>)}</div>
+    {tab === 'booking' && <p>For each day, add the times you are free, as 24-hour HH:MM in Bangladesh time (17:00 means 5 pm). Each slot is 30 minutes. Once any time is saved, the site uses its own booking form instead of Cal.com.</p>}
     {tab === 'memories' && <details><summary>{content.teacher.heading}</summary><Field name="teacher" value={content.teacher} onChange={edit('teacher')} /></details>}
     <Field key={tab} name={tab} value={content[tab]} onChange={edit(tab)} />
     <div className="savebar">
