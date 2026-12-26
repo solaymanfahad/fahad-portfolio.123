@@ -6,6 +6,7 @@ const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--display' })
 import Header from './Header';
 import CV from './CV';
 import Motion from './motion';
+import BookingFloat from './BookingFloat';
 import { getContent } from '@/lib/content';
 export async function generateMetadata() {
   const { settings } = await getContent();
@@ -19,6 +20,7 @@ export default async function Layout({ children }) {
     <body><Motion />
       <Header><CV /></Header>
       {children}
+      <BookingFloat />
       <footer>© 2026 {settings.name} · <a href={`mailto:${settings.email}`}>{settings.email}</a></footer>
     </body></html>;
 }
